@@ -66,20 +66,33 @@ displays the result of the comparisons for the different water drop types.
 
 In the use of drop_search.py, it may be useful to change the wind and burn location to test different
 scenarios. As this file does not open the CAPyLE simulation window, enter for example:
-`set CA_WIND=N`
-`set CA_BURN_LOCATION=Incinerator`
-`python drop_search.py`
+```
+set CA_WIND=N
+set CA_BURN_LOCATION=Incinerator
+python drop_search.py
+```
 to set the wind to north, and the burn location to the incinerator (top-right) in the scenario.
+On MacOS/Linux use `export` instead of `set`.
 
-Using run-interventions.py tests a batch of simulations using various combinations of intervention 
+Using run_interventions.py tests a batch of simulations using various combinations of intervention 
 methods returning a summary of the report in the terminal.
 To execute, run `python run_interventions.py` from within the `./team10/` directory.
 
 ## Toggleable Settings
 These are the values and settings that are able to be changed from within CAPyLE.
 - Wind: NONE, N, NE, E, SE (default), S, SW, W, NW
+  - Wind direction refers to the direction that the fire is pushed, not the origin of the wind.
+  - For example, wind being selected as N is not suggesting the wind originates in the north,
+    it is suggesting that it is heading north (from the south).
 - Burn Location: NONE, Power Plant (default), Incinerator
 - Grazing Animals: 0 (default), 5000, 10000, 25000, 50000
 - Prescribed Burn: NONE (default), TOWN_PERIMETER, CORRIDOR_STRIP, FULL_NETWORK
-- Marshland: tickbox
+- Marshland (tickbox): unticked (default) = no marshland, ticked = marshland
 - Water Strategy: NONE, TOWN_SURROUND (default), SINGLE_BLOCK, TWO_LINES, ACTIVE_FRONT
+
+## Team
+This project was developed by:
+- Jack Briggs (jebriggs1@sheffield.ac.uk)
+- Clem Gibbs (cagibbs1@sheffield.ac.uk)
+- Dylan Jones (djones13@sheffield.ac.uk)
+- Matt Price (mprice6@sheffield.ac.uk)
