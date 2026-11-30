@@ -47,83 +47,77 @@ class _ConfigFrame(tk.Frame):
 
         self.separator()
 
-        # --- Group 1: Long-Term Prevention (Grazing & Prescribed Burn) ---
+        # --- Group 1: Long-Term Prevention (2-Column Grid) ---
         longterm_frame = tk.Frame(self)
         longterm_frame.pack(fill=tk.BOTH)
 
         tk.Label(longterm_frame, text="Long-Term Prevention",
-                 font=("TkDefaultFont", 9, "bold")).pack(anchor=tk.W, pady=(0, 4))
+                 font=("TkDefaultFont", 9, "bold")).grid(row=0, column=0, columnspan=4, sticky=tk.W, pady=(0, 4))
 
-        grazing_row = tk.Frame(longterm_frame)
-        grazing_row.pack(fill=tk.BOTH, pady=2)
-
+        # Row 1, Left: Grazing Animals
         self.animals_var = tk.StringVar(
             value=os.environ.get("CA_GRAZING_ANIMALS", "0")
         )
         os.environ["CA_GRAZING_ANIMALS"] = self.animals_var.get()
 
+        tk.Label(longterm_frame, text="Grazing Animals:").grid(row=1, column=0, sticky=tk.E, pady=2)
         animals_menu = tk.OptionMenu(
-            grazing_row,
+            longterm_frame,
             self.animals_var,
             "0", "5000", "10000", "25000", "50000",
             command=lambda val: os.environ.__setitem__("CA_GRAZING_ANIMALS", val)
         )
-        animals_menu.pack(side=tk.RIGHT)
-        tk.Label(grazing_row, text="Grazing Animals:").pack(side=tk.RIGHT)
+        animals_menu.grid(row=1, column=1, sticky=tk.EW, padx=(2, 8), pady=2)
 
-        forest_row = tk.Frame(longterm_frame)
-        forest_row.pack(fill=tk.BOTH, pady=2)
-        
+        # Row 1, Right: Forest Extension
         self.forest_var = tk.StringVar(
-                    value=os.environ.get("CA_FOREST_EXTENSION", "NONE")
-                )
+            value=os.environ.get("CA_FOREST_EXTENSION", "0")
+        )
         os.environ["CA_FOREST_EXTENSION"] = self.forest_var.get()
-        
+
+        tk.Label(longterm_frame, text="Forest Extension:").grid(row=1, column=2, sticky=tk.E, pady=2)
         forest_menu = tk.OptionMenu(
-            forest_row,
+            longterm_frame,
             self.forest_var,
             "0", "1", "2",
             command=lambda val: os.environ.__setitem__("CA_FOREST_EXTENSION", val)
         )
-        forest_menu.pack(side=tk.RIGHT)
-        tk.Label(forest_row, text="Forest Extension:").pack(side=tk.RIGHT)
+        forest_menu.grid(row=1, column=3, sticky=tk.EW, padx=(2, 0), pady=2)
 
-        preburn_row = tk.Frame(longterm_frame)
-        preburn_row.pack(fill=tk.BOTH, pady=2)
-
+        # Row 2, Left: Prescribed Burn
         self.preburn_var = tk.StringVar(
             value=os.environ.get("CA_PREBURN_STRATEGY", "NONE")
         )
         os.environ["CA_PREBURN_STRATEGY"] = self.preburn_var.get()
 
+        tk.Label(longterm_frame, text="Prescribed Burn:").grid(row=2, column=0, sticky=tk.E, pady=2)
         preburn_menu = tk.OptionMenu(
-            preburn_row,
+            longterm_frame,
             self.preburn_var,
             "NONE", "TOWN_PERIMETER", "CORRIDOR_STRIP", "FULL_NETWORK",
             command=lambda val: os.environ.__setitem__("CA_PREBURN_STRATEGY", val)
         )
-        preburn_menu.pack(side=tk.RIGHT)
-        tk.Label(preburn_row, text="Prescribed Burn:").pack(side=tk.RIGHT)
+        preburn_menu.grid(row=2, column=1, sticky=tk.EW, padx=(2, 8), pady=2)
 
-        marsh_row = tk.Frame(longterm_frame)
-        marsh_row.pack(fill=tk.BOTH, pady=2)
-
+        # Row 2, Right: Marshland
         self.marsh_var = tk.BooleanVar(
-            value=os.environ.get("CA_MARSH_ENABLED", "1") == "1"
+            value=os.environ.get("CA_MARSH_ENABLED", "1") == "0"
         )
-        os.environ["CA_MARSH_ENABLED"] = "1" if self.marsh_var.get() else "0"
+        os.environ["CA_MARSH_ENABLED"] = "0" if self.marsh_var.get() else "1"
 
+        tk.Label(longterm_frame, text="Marshland:").grid(row=2, column=2, sticky=tk.E, pady=2)
         marsh_check = tk.Checkbutton(
-            marsh_row,
+            longterm_frame,
             variable=self.marsh_var,
             command=lambda: os.environ.__setitem__(
                 "CA_MARSH_ENABLED", "0" if self.marsh_var.get() else "1"
             )
         )
-        marsh_check.pack(side=tk.RIGHT)
-        tk.Label(marsh_row, text="Marshland").pack(side=tk.RIGHT)
+        marsh_check.grid(row=2, column=3, sticky=tk.W, pady=2)
 
-        self.separator()
+        # Let both dropdown columns stretch evenly
+        longterm_frame.columnconfigure(1, weight=1)
+        longterm_frame.columnconfigure(3, weight=1)
 
         #Active Suppression (Water Drop)
         water_group = tk.Frame(self)
@@ -204,8 +198,8 @@ class _ConfigFrame(tk.Frame):
         os.environ["CA_WATER_STRATEGY"] = "TOWN_SURROUND"
         self.preburn_var.set("NONE")
         os.environ["CA_PREBURN_STRATEGY"] = "NONE"
-        self.marsh_var.set(True)
-        os.environ["CA_MARSH_ENABLED"] = "0"
+        self.marsh_var.set(False)
+        os.environ["CA_MARSH_ENABLED"] = "1"
         self.burn_var.set("Power Plant")
         os.environ["CA_BURN_LOCATION"] = "Power Plant"
 
