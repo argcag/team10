@@ -36,7 +36,8 @@ TOWN = (slice(88, 92), slice(38, 42))
 TOWN_BURNING_GENERATION = None
 TOWN_BURNT_GENERATION = None
 
-#index by code so     cha   lak  gra   for   bng  bnt  twn   mar   gcha  ggra  mcha  mgra  mfor  mtwn  mgcha mggra
+#m = moist, g = grazed
+#index by code so:    cha   lak  gra   for   bng  bnt  twn   mar   gcha  ggra  mcha  mgra  mfor  mtwn  mgcha mggra
 P_SPREAD  = np.array([0.50, 0.0, 0.90, 0.10, 0.0, 0.0, 0.50, 0.15, 0.12, 0.20, 0.05, 0.09, 0.01, 0.05, 0.01, 0.02])
 BURN_TIME = np.array([3,    0,   1,    30,   0,   0,   5,    2,    1,    1,    2,    1,    20,   3,    1,    1])
 

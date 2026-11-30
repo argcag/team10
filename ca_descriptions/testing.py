@@ -15,7 +15,7 @@ spec.loader.exec_module(file)
 
 def test_fire_spreads_to_neighbours_but_no_wraparound(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -30,7 +30,7 @@ def test_fire_spreads_to_neighbours_but_no_wraparound(monkeypatch):
 
 def test_burning_cells_burn_out_after_burn_time(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -45,7 +45,7 @@ def test_burning_cells_burn_out_after_burn_time(monkeypatch):
 
 def test_town_burning_and_burnt_generations(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -68,7 +68,7 @@ def test_town_burning_and_burnt_generations(monkeypatch):
 
 def test_burn_left_decrements(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -83,8 +83,8 @@ def test_burn_left_decrements(monkeypatch):
     assert file.BURN_LEFT[2, 2] == initial_burn_left - 1
 
 def test_burn_left_does_not_decrement_for_non_burning_cells(monkeypatch):
-    #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    #ignition chances guaranteed (when appropriate)
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -99,8 +99,8 @@ def test_burn_left_does_not_decrement_for_non_burning_cells(monkeypatch):
     assert file.BURN_LEFT[1, 1] == initial_burn_left
 
 def test_burn_left_does_not_decrement_for_burnt_cells(monkeypatch):
-    #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    #ignition chances guaranteed (when appropriate)
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16)) #updated for new states
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -120,7 +120,7 @@ def test_burn_left_does_not_decrement_for_burnt_cells(monkeypatch):
 
 def test_burn_left_does_not_decrement_for_lake_cells(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -137,7 +137,7 @@ def test_burn_left_does_not_decrement_for_lake_cells(monkeypatch):
 
 def test_burn_left_does_not_decrement_for_town_cells(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -150,11 +150,11 @@ def test_burn_left_does_not_decrement_for_town_cells(monkeypatch):
 
     file.transition_func(grid, None, None)
 
-    assert file.BURN_LEFT[1, 1] == initial_burn_left
+    assert file.BURN_LEFT[1, 1] == file.BURN_TIME[file.TOWN_STATE]
 
 def test_burn_left_does_not_decrement_for_grass_cells(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -167,11 +167,11 @@ def test_burn_left_does_not_decrement_for_grass_cells(monkeypatch):
 
     file.transition_func(grid, None, None)
 
-    assert file.BURN_LEFT[1, 1] == initial_burn_left
+    assert file.BURN_LEFT[1, 1] == file.BURN_TIME[file.GRASS]
 
 def test_burn_left_does_not_decrement_for_forest_cells(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -184,11 +184,11 @@ def test_burn_left_does_not_decrement_for_forest_cells(monkeypatch):
 
     file.transition_func(grid, None, None)
 
-    assert file.BURN_LEFT[1, 1] == initial_burn_left
+    assert file.BURN_LEFT[1, 1] == file.BURN_TIME[file.FOREST]
 
 def test_burn_left_does_not_decrement_for_burning_cells(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
-    monkeypatch.setattr(file, "P_SPREAD", np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0]))
+    monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
 
     #5x5 chap with one fire on left edge
     grid = np.full((5, 5), file.CHAPARRAL)
@@ -201,3 +201,63 @@ def test_burn_left_does_not_decrement_for_burning_cells(monkeypatch):
     file.transition_func(grid, None, None)
 
     assert file.BURN_LEFT[2, 2] == initial_burn_left - 1
+
+def test_setup_names_match_state_numbers(monkeypatch):
+    class FakeConfig:       #standin for capyle config file
+        pass
+    monkeypatch.setattr(file.utils, "load", lambda config_path: FakeConfig())
+    names = file.setup(["unused"]).state_names
+
+    assert names[file.LAKE] == "Lake"
+    assert names[file.BURNING] == "Burning"
+    assert names[file.BURNT] == "Burnt"
+    assert names[file.TOWN_STATE] == "Town"
+    assert all(("Moist" in names[s]) == (s in file.MOIST_STATES) for s in range(16))
+
+def test_lake_burning_and_burnt_cannot_spread_fire():
+    assert file.P_SPREAD[file.LAKE] == 0
+    assert file.P_SPREAD[file.BURNING] == 0
+    assert file.P_SPREAD[file.BURNT] == 0
+
+def test_only_fuel_cells_can_catch_fire():
+    assert len(file.UNBURNT_STATES) == 16 - len([file.LAKE, file.BURNING, file.BURNT])
+
+def test_wet_cells_spread_less_than_dry():
+    for drycell in file.DRY_SOAKABLE_STATES:
+        assert file.TO_MOIST[drycell] in file.MOIST_STATES
+        assert file.P_SPREAD[file.TO_MOIST[drycell]] < file.P_SPREAD[drycell] 
+
+def test_preburn_none_setting_does_nothing():
+    grid = np.full((100,100), file.CHAPARRAL) #doesnt really have to be chap
+    file.apply_preburn(grid, "NONE")
+    assert (grid == file.CHAPARRAL).all()
+
+def test_preburn_does_not_burn_forest():
+    grid = np.full((100,100), file.FOREST)
+    file.apply_preburn(grid, "TOWN_PERIMETER") #used all three even though they overlap because none should affect a full forest map
+    file.apply_preburn(grid, "FULL_NETWORK")
+    file.apply_preburn(grid, "CORRIDOR_STRIP")
+    assert (grid == file.FOREST).all()
+
+def test_preburn_does_not_burn_marsh():
+    grid = np.full((100,100), file.MARSH)
+    file.apply_preburn(grid, "TOWN_PERIMETER") #same as previous
+    file.apply_preburn(grid, "FULL_NETWORK")
+    file.apply_preburn(grid, "CORRIDOR_STRIP")
+    assert (grid == file.MARSH).all()
+
+def test_preburn_does_not_burn_lake():
+    grid = np.full((100,100), file.LAKE)
+    file.apply_preburn(grid, "TOWN_PERIMETER") #same as previous
+    file.apply_preburn(grid, "FULL_NETWORK")
+    file.apply_preburn(grid, "CORRIDOR_STRIP")
+    assert (grid == file.LAKE).all()
+
+def test_preburn_does_not_burn_town():
+    grid = np.full((100, 100), file.CHAPARRAL)
+    grid[72:74, 30:34] = file.TOWN_STATE
+    file.apply_preburn(grid, "CORRIDOR_STRIP") #no point in using town perim because it wont burn the town
+    assert (grid[72:74, 30:34] == file.TOWN_STATE).all()    
+
+#test_preburn_does_not_burn_town could also be relevant as preburn 
+
