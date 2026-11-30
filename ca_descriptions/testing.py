@@ -66,6 +66,23 @@ def test_town_burning_and_burnt_generations(monkeypatch):
     assert file.TOWN_BURNING_GENERATION is not None
     assert file.TOWN_BURNT_GENERATION is not None
 
+def test_wet_cell_dries_after_wet_time(monkeypatch):
+    monkeypatch.setattr(file, "WATER_USED", 0)
+    monkeypatch.setattr(file, "WIND_DIRECTION", "NONE")
+    monkeypatch.setattr(file, "WATER_STRATEGY", "NONE")
+    monkeypatch.setattr(file, "GENERATION", 0)
+
+    grid = np.full((5, 5), file.GRAZED_GRASS)
+    file.build_terrain(grid)
+    file.soak_cells(grid, [2], [2])
+
+    for _ in range(file.WET_TIME - 1):
+        file.transition_func(grid, None, None)
+    assert grid[2,2] == file.MOIST_GRAZED_GRASS #check still wet
+
+    file.transition_func(grid, None, None)
+    assert grid[2,2] == file.GRAZED_GRASS #back to original & is grazed
+
 def test_burn_left_decrements(monkeypatch):
     #ignition chances guaranteed (when appropriate)[cha, lak, gra, for, bng, bnt]
     monkeypatch.setattr(file, "P_SPREAD", np.ones(16))
@@ -259,5 +276,35 @@ def test_preburn_does_not_burn_town():
     file.apply_preburn(grid, "CORRIDOR_STRIP") #no point in using town perim because it wont burn the town
     assert (grid[72:74, 30:34] == file.TOWN_STATE).all()    
 
-#test_preburn_does_not_burn_town could also be relevant as preburn 
+def test_soaking_a_burning_cell_puts_it_out(monkeypatch):
+    monkeypatch.setattr(file, "WATER_USED", 0)
+    grid = np.full((3, 3), file.CHAPARRAL)
+    file.build_terrain(grid)
+    grid[1,1] = file.BURNING
+
+    file.soak_cells(grid, [1], [1])
+    assert grid[1,1] != file.BURNING
+
+def test_soaking_lake_changes_nothing(monkeypatch):
+    monkeypatch.setattr(file, "WATER_USED", 0)
+    grid = np.full((3,3), file.CHAPARRAL)
+    grid[0,0] = file.LAKE
+    
+    file.build_terrain(grid)
+    file.soak_cells(grid, [0], [0])
+
+    assert grid[0,0] == file.LAKE
+    assert not file.WETNESS.any() #ensure not marked as wet
+
+def test_soaking_marsh_changes_nothing(monkeypatch):
+    monkeypatch.setattr(file, "WATER_USED", 0)
+    grid = np.full((3,3), file.CHAPARRAL)
+    grid[0,0] = file.MARSH
+
+    file.build_terrain(grid)
+    file.soak_cells(grid, [0], [0])
+
+    assert grid[0,0] == file.MARSH
+    assert not file.WETNESS.any() #ensure not marked as wet
+    
 
