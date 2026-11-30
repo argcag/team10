@@ -38,6 +38,10 @@ CAPyLE is licensed under a BSD licence, the terms of which can be found in the L
 
 Copyright 2017 Peter Worsley
 
+## Requirements
+- Python 3 with the CAPyLE dependencies (see installation guide above)
+- pip install pytest (only required to run the tests)
+
 ## Wildfire Modelling Files
 For the COM3524 Group Project, we are modelling wildfires using the aforementioned CAPyLE system.
 
@@ -47,12 +51,31 @@ To execute the project, follow the same instructions listed above, but after run
 This file contains the modelling code. Select 'Apply configuration & run CA' without manually
 adjusting any of the parameters, and use the playback controls as mentioned in Usage.
 
+Note that `main.py` is different to `ca_descriptions/main.py`. The version in the root directory 
+launches CAPyLE, whereas the version within ca_descriptions contains the code for our model,
+which all other files curated by us use.
+
 Additionally, a pytest file is accessible within ca_descriptions called `testing.py`. To execute
 this file, run `python -m pytest testing.py -v` in the command line from within
 `./team10/ca_descriptions`. This should then execute all the tests and display which ones have
-passed and failed.
+passed and failed. All tests are intended to pass.
 
-The literature survey is also available to view from within the codebase. To do so, access
-`./team10/literature_survey`. With a suitable TeX editor, you can then access
-`literature_survey.tex` and `references.bib`. The former is the main literature survey document,
-where upon opening the document, the sectioned literature survey will be visible. The latter is a BibTeX file that contains the references used within the literature survey.
+Additionally accessible is drop_search.py from within the root directory, adjacent to ca_descriptions.
+To execute, run `python drop_search.py` from within the `./team10/` directory. This file compares and 
+displays the result of the comparisons for the different water drop types. 
+
+In the use of drop_search.py, it may be useful to change the wind and burn location to test different
+scenarios. As this file does not open the CAPyLE simulation window, enter for example:
+`set CA_WIND=N`
+`set CA_BURN_LOCATION=Incinerator`
+`python drop_search.py`
+to set the wind to north, and the burn location to the incinerator (top-right) in the scenario.
+
+## Toggleable Settings
+These are the values and settings that are able to be changed from within CAPyLE.
+- Wind: NONE, N, NE, E, SE (default), S, SW, W, NW
+- Burn Location: NONE, Power Plant (default), Incinerator
+- Grazing Animals: 0 (default), 5000, 10000, 25000, 50000
+- Prescribed Burn: NONE (default), TOWN_PERIMETER, CORRIDOR_STRIP, FULL_NETWORK
+- Marshland: tickbox
+- Water Strategy: NONE, TOWN_SURROUND (default), SINGLE_BLOCK, TWO_LINES, ACTIVE_FRONT
