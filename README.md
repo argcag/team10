@@ -71,6 +71,10 @@ scenarios. As this file does not open the CAPyLE simulation window, enter for ex
 `python drop_search.py`
 to set the wind to north, and the burn location to the incinerator (top-right) in the scenario.
 
+Using run-interventions.py tests a batch of simulations using various combinations of intervention 
+methods returning a summary of the report in the terminal.
+To execute, run `python run_interventions.py` from within the `./team10/` directory.
+
 ## Toggleable Settings
 These are the values and settings that are able to be changed from within CAPyLE.
 - Wind: NONE, N, NE, E, SE (default), S, SW, W, NW
